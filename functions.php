@@ -1937,6 +1937,6 @@ function baji_hide_hat_home_category() {
 	if ( ! is_front_page() ) {
 		return;
 	}
-	echo '<style id="baji-hide-hat-home-category">.baji-category-card[aria-label*="کلاه"]{display:none!important}</style>';
+	echo '<style id="baji-hide-hat-home-category">body.home a.baji-category-card[href*="/product-category/hat/"]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style>';
 }
 add_action( 'wp_head', 'baji_hide_hat_home_category', 99 );
