@@ -1930,3 +1930,13 @@ function baji_purge_litespeed_section_headings_20261023() {
 	update_option( $key, 'done', false );
 }
 add_action( 'init', 'baji_purge_litespeed_section_headings_20261023', 2500 );
+
+
+/** Hide the Hat category card from the homepage category showcase. */
+function baji_hide_hat_home_category() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	echo '<style id="baji-hide-hat-home-category">.baji-category-card[aria-label*="کلاه"]{display:none!important}</style>';
+}
+add_action( 'wp_head', 'baji_hide_hat_home_category', 99 );
