@@ -7,6 +7,18 @@ $categories = get_terms(array(
     'orderby'=>'menu_order','order'=>'ASC',
 ));
 if ( is_wp_error($categories) || empty($categories) ) { return; }
+
+$categories = array_values(
+    array_filter(
+        $categories,
+        static function( $category ) {
+            return 'کلاه' !== trim( (string) $category->name )
+                && 'hat' !== sanitize_title( (string) $category->slug );
+        }
+    )
+);
+
+if ( empty( $categories ) ) { return; }
 ?>
 <section class="baji-category-showcase" aria-labelledby="baji-category-title">
 <style id="baji-category-navigation-refresh">
